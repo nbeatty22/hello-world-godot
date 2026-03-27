@@ -1,0 +1,124 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/Coin.tscn" id="2_coin"]
+[ext_resource type="PackedScene" path="res://scenes/Enemy.tscn" id="3_enemy"]
+[ext_resource type="Script" path="res://src/systems/Main.cs" id="4_script"]
+[ext_resource type="Script" path="res://src/systems/MusicPlayer.cs" id="5_music"]
+[ext_resource type="Script" path="res://src/systems/SfxPlayer.cs" id="6_sfx"]
+
+[sub_resource type="StyleBoxFlat" id="health_fill"]
+bg_color = Color(0.9, 0.1, 0.1, 1)
+
+[sub_resource type="StyleBoxFlat" id="health_bg"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="RectangleShape2D" id="wall_h"]
+size = Vector2(1152, 20)
+
+[sub_resource type="RectangleShape2D" id="wall_v"]
+size = Vector2(20, 648)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("4_script")
+
+[node name="Player" parent="." groups=["player"] instance=ExtResource("1_player")]
+position = Vector2(576, 324)
+
+[node name="Enemy1" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(100, 100)
+
+[node name="Enemy2" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(1000, 100)
+
+[node name="Enemy3" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(550, 550)
+
+[node name="CoinTimer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[node name="EnemyTimer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[node name="DifficultyTimer" type="Timer" parent="."]
+wait_time = 15.0
+autostart = true
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="TopWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(576, 10)
+
+[node name="TopWallShape" type="CollisionShape2D" parent="Walls/TopWall"]
+shape = SubResource("wall_h")
+
+[node name="BottomWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(576, 638)
+
+[node name="BottomWallShape" type="CollisionShape2D" parent="Walls/BottomWall"]
+shape = SubResource("wall_h")
+
+[node name="LeftWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(10, 324)
+
+[node name="LeftWallShape" type="CollisionShape2D" parent="Walls/LeftWall"]
+shape = SubResource("wall_v")
+
+[node name="RightWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(1142, 324)
+
+[node name="RightWallShape" type="CollisionShape2D" parent="Walls/RightWall"]
+shape = SubResource("wall_v")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+script = ExtResource("5_music")
+
+[node name="SfxPlayer" type="Node" parent="."]
+script = ExtResource("6_sfx")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="AmmoLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 220.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 24
+text = "Ammo: 0"
+
+[node name="KillsLabel" type="Label" parent="UI"]
+offset_left = 230.0
+offset_top = 10.0
+offset_right = 430.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 24
+text = "Kills: 0"
+
+[node name="HealthBar" type="ProgressBar" parent="UI"]
+offset_left = 440.0
+offset_top = 10.0
+offset_right = 700.0
+offset_bottom = 40.0
+theme_override_styles/fill = SubResource("health_fill")
+theme_override_styles/background = SubResource("health_bg")
+max_value = 10.0
+value = 10.0
+show_percentage = false
+
+[node name="GameOverLabel" type="Label" parent="UI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -40.0
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 48
+theme_override_colors/font_color = Color(1, 0.2, 0.2, 1)
+horizontal_alignment = 1
+text = "GAME OVER"
+visible = false
